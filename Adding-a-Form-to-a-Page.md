@@ -7,7 +7,7 @@ Please find below an example of how a form template with bootstrap and crispyfor
 
 < register/register.html >
 
-{% extends 'AssetTracker/base.html' %}
+```{% extends 'AssetTracker/base.html' %}
 
 {% block title %}Create an Account{% endblock %}
 {% load crispy_forms_tags %}
@@ -18,7 +18,7 @@ Please find below an example of how a form template with bootstrap and crispyfor
 	{{ form|crispy }}
 	<button type="submit" class="btn btn-success">Register</button>
     </form>
-{% endblock %}
+{% endblock %}```
 
 <\register/register.html>
 
