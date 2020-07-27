@@ -1,3 +1,5 @@
+**Add Form**
+
 This project uses bootstrap for fast and simple CSS layouts. 
 Crispyforms is a package that allows easy form creation straight from the model. 
 
@@ -19,6 +21,8 @@ Please find below an example of how a form template with bootstrap and crispyfor
 {% endblock %}
 
 <\register/register.html>
+
+**Explanation of Terms**
 
 {% load crispy_forms_tags %} -> allows file to connect to crispy forms with the template pack bootstrap4 (as configured in settings/base.py)
 {% csrf_token %} -> Security measure which can prevent CSRF attacks by making it impossible for an attacker to construct a fully valid HTTP request suitable for feeding to a victim user.
