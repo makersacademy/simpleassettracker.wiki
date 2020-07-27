@@ -22,8 +22,6 @@ Please find below an example of how a form template with bootstrap and crispyfor
 {% endblock %}
 ```
 
-<\register/register.html>
-
 **Explanation of Terms**
 
 {% load crispy_forms_tags %} -> allows file to connect to crispy forms with the template pack bootstrap4 (as configured in settings/base.py)
@@ -31,7 +29,7 @@ Please find below an example of how a form template with bootstrap and crispyfor
 {{form|crispy}} -> starts a crispy form by looking in the forms.py file to see what model to use and which feilds to create. (see below)
 
 <forms.py>
-
+```
 from django import forms
 
 from django.contrib.auth.forms import UserCreationForm
@@ -45,8 +43,8 @@ class RegisterForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("username", "email", "password1", "password2")
+```
 
-<\forms.py>
 
 So our register.html file will produce a form with  4 feilds, A username, email and two password feilds. 
 
