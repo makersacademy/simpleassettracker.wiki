@@ -51,7 +51,7 @@ Your code has been rated at 6.67/10
 
 ### Added current configurations
 
-Ignores the following files:
+Ignores the following directories and files:
 
 ```
 # line 10 - .pylintrc
