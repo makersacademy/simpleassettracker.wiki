@@ -74,6 +74,30 @@ Indentation unit is #tab:
 indent-string='\t'
 ```
 
-Please note that when you write code, you might need to do further configuration in your editor/IDE to specify indentation by using tabs or spaces.
+_Important_: Please note that when you write code, you might need to do further configuration in your editor/IDE to specify indentation using tabs.
+
+### To decide
+
+* How to add pylint-django plug-in
+
+* `urlpatterns`
+
+    It shows a wrong hanging indentation error (C0330). While in most cases pylint is right, `urlpatterns` comes with Django and we want to keep it as it is.
+
+    * One solution is to add `# pylint: disable=bad-continuation` to _every_ `urls.py` file like in the following example:
+        ```python
+        # AssetTracker/apps/dashboard/urls.py
+
+        # pylint: disable=bad-continuation
+        # pylint: disable=invalid-name
+        urlpatterns = [
+            path('dashboard', dashboardPageView, name='home')
+        ]
+        ```
+    * Another solution is to change `indent-after-paren=4` to `indent-after-paren=1` in the configuration file. The latter might affect blocks of code that have already been checked with pylint.
+
+    It shows a naming convention error (C0103 - `Constant name "urlpatterns" doesn't conform to UPPER_CASE naming style (invalid-name)`). One solution is to add `#pylint: disable=invalid-name` to _every_ `urls.py`
+
+
 ## Documentation
 [Pylint User Manual](http://pylint.pycqa.org/en/2.4/index.html#)
